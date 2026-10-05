@@ -1,6 +1,6 @@
 import axios from 'axios'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+export const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/+$/, '')
 export const api = axios.create({ baseURL: API_URL })
 api.interceptors.request.use(c => { const t = localStorage.getItem('sp_token'); if (t) c.headers.Authorization = `Bearer ${t}`; return c })
 export const errMsg = e => e?.response?.data?.detail || e?.message || 'Something went wrong'
