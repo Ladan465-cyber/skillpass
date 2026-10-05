@@ -1,0 +1,29 @@
+# Render.com blueprint for the SkillPass backend. Import this repo in Render and it will read this file,
+# or just create a "Web Service" manually from the backend/ folder with the same settings.
+services:
+  - type: web
+    name: skillpass-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt -r requirements-mysql.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL        # set to your hosted MySQL URL, e.g. from Aiven: mysql+pymysql://user:pass@host:port/db
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PUBLIC_BASE_URL     # your deployed frontend URL, e.g. https://skillpass.vercel.app
+        sync: false
+      - key: ENV
+        value: production
+      # Optional, for real email sending instead of demo-mode links:
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        sync: false
