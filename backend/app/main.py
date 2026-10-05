@@ -12,7 +12,8 @@ from .models import (Organization, Offering, User, OrgRecord, Claim, Verificatio
                      Skill, Project, EvidenceFile, AuditLog, QUALS, now)
 
 app = FastAPI(title="SkillPass Nigeria API", version="4.0")
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173", PUBLIC_BASE_URL], allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173", PUBLIC_BASE_URL],
+                      allow_origin_regex=r"https://.*\.onrender\.com", allow_methods=["*"], allow_headers=["*"])
 
 @app.on_event("startup")
 def init():
