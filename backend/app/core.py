@@ -14,7 +14,8 @@ DB_URL = os.getenv("DATABASE_URL")
 if not DB_URL:
     raise RuntimeError("DATABASE_URL is not set. Add it to backend/.env")
 SECRET = os.getenv("JWT_SECRET", "dev-only-change-me")
-engine = create_engine(DB_URL, pool_pre_ping=True, pool_recycle=280)
+engine = create_engine(DB_URL, pool_pre_ping=True, pool_recycle=280,
+                       connect_args={"ssl": {"ca": os.getenv("DB_SSL_CA")}} if os.getenv("DB_SSL_CA") else {})
 SessionLocal = sessionmaker(bind=engine, autoflush=False)
 
 class Base(DeclarativeBase): pass
